@@ -1,0 +1,416 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .dashboard-container {
+        padding: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .dashboard-header {
+        margin-bottom: 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .dashboard-title {
+        font-size: 2rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin: 0;
+    }
+
+    .btn {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .blue-btn {
+        background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+        color: white;
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    }
+
+    .blue-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+    }
+
+    .red-btn {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+        box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    .red-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
+    }
+
+    .grid {
+        display: grid;
+        gap: 2rem;
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        background: rgba(30, 41, 59, 0.95);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        border-radius: 16px;
+        padding: 2rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .card h3 {
+        color: #e2e8f0;
+        font-size: 1.5rem;
+        margin: 0 0 0.5rem 0;
+        font-weight: 600;
+    }
+
+    .muted {
+        color: #94a3b8;
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+        margin-top: 1rem;
+        border-radius: 10px;
+        border: 1px solid rgba(71, 85, 105, 0.3);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+    }
+
+    thead {
+        background: rgba(99, 102, 241, 0.1);
+        border-bottom: 2px solid rgba(99, 102, 241, 0.3);
+    }
+
+    th {
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+        color: #cbd5e1;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+    }
+
+    td {
+        padding: 1rem;
+        border-bottom: 1px solid rgba(71, 85, 105, 0.2);
+        color: #e2e8f0;
+    }
+
+    tbody tr {
+        transition: background 0.2s ease;
+    }
+
+    tbody tr:hover {
+        background: rgba(99, 102, 241, 0.05);
+    }
+
+    .mono {
+        font-family: 'Courier New', monospace;
+        background: rgba(15, 23, 42, 0.6);
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.85rem;
+    }
+
+    .small {
+        font-size: 0.85rem;
+        color: #94a3b8;
+    }
+
+    .status-ok {
+        color: #22c55e;
+        font-weight: 600;
+    }
+
+    .status-tampered {
+        color: #ef4444;
+        font-weight: 600;
+    }
+
+    .form-select-sm {
+        padding: 0.5rem;
+        background: rgba(15, 23, 42, 0.6);
+        color: #e2e8f0;
+        border: 1px solid rgba(71, 85, 105, 0.5);
+        border-radius: 6px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .form-select-sm:focus {
+        outline: none;
+        border-color: #6366f1;
+        box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+    }
+
+    .form-inline {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+    }
+
+    .protected-badge {
+        background: rgba(168, 85, 247, 0.1);
+        color: #c084fc;
+        padding: 0.25rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        border: 1px solid rgba(168, 85, 247, 0.3);
+    }
+
+    @media (max-width: 768px) {
+        .dashboard-container {
+            padding: 1rem;
+        }
+
+        .dashboard-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .table-wrapper {
+            font-size: 0.8rem;
+        }
+
+        th, td {
+            padding: 0.75rem 0.5rem;
+        }
+    }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    let flashMsg = `{{ flash_message | safe }}`;
+    let backendMsgRaw = `{{ backend_popup | safe }}`;
+
+    if (flashMsg.trim() === "None") flashMsg = "";
+    if (backendMsgRaw.trim() === "None") backendMsgRaw = "";
+
+    let backendMsg = backendMsgRaw ? "Some information in the database was modified." : "";
+
+    if (flashMsg && backendMsg) {
+        Swal.fire({
+            title: "System Notice",
+            html: `<b>${flashMsg}</b><br><i>${backendMsg}</i>`,
+            icon: "warning",
+            confirmButtonText: "OK",
+            confirmButtonColor: "#6366f1"
+        });
+    }
+    else if (flashMsg) {
+        Swal.fire({
+            title: "Notification",
+            text: flashMsg,
+            icon: "info",
+            confirmButtonText: "OK",
+            confirmButtonColor: "#6366f1"
+        });
+    }
+    else if (backendMsg) {
+        Swal.fire({
+            title: "Database Updated",
+            text: backendMsg,
+            icon: "warning",
+            confirmButtonText: "OK",
+            confirmButtonColor: "#ef4444"
+        });
+    }
+});
+</script>
+
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h2 class="dashboard-title">🛡️ Admin Dashboard</h2>
+        <a href="{{ url_for('submit_data_web') }}">
+            <button class="btn blue-btn">➕ Submit New Secure Record</button>
+        </a>
+    </div>
+
+    <div class="grid">
+        <!-- Data Entries Section -->
+        <section class="card">
+            <h3>📊 Data Entries (Admin View)</h3>
+            <p class="muted">
+                Admin can see plaintext, encrypted field, decrypted sensitive data,
+                and HMAC/integrity status.
+            </p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Plaintext</th>
+                        <th>Encrypted Sensitive</th>
+                        <th>Decrypted Sensitive</th>
+                        <th>HMAC</th>
+                        <th>Integrity</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for e in entries %}
+                    <tr>
+                        <td>{{ e.id }}</td>
+                        <td>{{ e.plaintext }}</td>
+                        <td class="mono small">{{ e.encrypted }}</td>
+                        <td>{{ e.decrypted }}</td>
+                        <td class="mono small">{{ e.hmac }}</td>
+
+                        <td>
+                            {% if e.integrity_ok %}
+                                <span class="status-ok">✓ OK</span>
+                            {% else %}
+                                <span class="status-tampered">✗ Tampered</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <form method="POST" action="/admin/delete-entry-web" style="display:inline;">
+                                <input type="hidden" name="entry_id" value="{{ e.id }}">
+                                <button class="btn red-btn">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Users & Roles Section -->
+        <section class="card">
+            <h3>👥 Users & Roles</h3>
+            <p class="muted">
+                rootadmin is the super admin. Admins can manage users/guests.
+                Only rootadmin can modify other admin accounts.
+            </p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Change Role</th>
+                        <th>Delete User</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td>{{ u.id }}</td>
+                        <td>{{ u.username }}</td>
+                        <td>{{ u.role }}</td>
+
+                        <td>
+                            {% if u.username != "rootadmin" %}
+                            <form method="POST" action="/admin/change-role-web" class="form-inline">
+                                <input type="hidden" name="target_username" value="{{ u.username }}">
+                                <select name="new_role" class="form-select-sm" required>
+                                    {% for r in ["admin", "user", "guest"] %}
+                                        {% if r != u.role %}
+                                            <option value="{{ r }}">{{ r }}</option>
+                                        {% endif %}
+                                    {% endfor %}
+                                </select>
+                                <button class="btn blue-btn">Change</button>
+                            </form>
+                            {% else %}
+                            <span class="protected-badge">N/A</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if u.username != "rootadmin" %}
+                            <form method="POST" action="/admin/delete-user-web">
+                                <input type="hidden" name="target_username" value="{{ u.username }}">
+                                <button class="btn red-btn">Delete</button>
+                            </form>
+                            {% else %}
+                            <span class="protected-badge">Protected</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Activity Logs Section -->
+        <section class="card">
+            <h3>📝 Activity Logs</h3>
+            <p class="muted">Recent logins, data submissions, deletions, and admin actions.</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>User</th>
+                        <th>Action</th>
+                        <th>Details</th>
+                        <th>Timestamp</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>{{ log.id }}</td>
+                        <td>
+                            {% if log.user %}
+                                {{ log.user.username }}
+                            {% else %}
+                                <span class="muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ log.action }}</td>
+                        <td class="small">{{ log.details }}</td>
+                        <td class="small">{{ log.timestamp }}</td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+
+{% endblock %}

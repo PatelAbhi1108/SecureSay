@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Data System</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            min-height: 100vh;
+            color: #e2e8f0;
+        }
+
+        /* Top Navigation Bar */
+        .topbar {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .topbar-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .topbar-title::before {
+            content: '🔒';
+            font-size: 1.5rem;
+            -webkit-text-fill-color: initial;
+        }
+
+        .topbar-nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .topbar-user {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .topbar-nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1.25rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .topbar-nav a:hover {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: rgba(99, 102, 241, 0.3);
+            color: #818cf8;
+            transform: translateY(-1px);
+        }
+
+        .topbar-nav a:active {
+            transform: translateY(0);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .topbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .topbar-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .topbar-user {
+                text-align: center;
+                width: 100%;
+            }
+        }
+
+        /* SweetAlert2 Dark Theme Customization */
+        .swal2-popup {
+            background: rgba(30, 41, 59, 0.95) !important;
+            border: 1px solid rgba(99, 102, 241, 0.2) !important;
+        }
+
+        .swal2-title {
+            color: #e2e8f0 !important;
+        }
+
+        .swal2-html-container {
+            color: #cbd5e1 !important;
+        }
+
+        .swal2-confirm {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%) !important;
+        }
+
+        .swal2-cancel {
+            background: rgba(71, 85, 105, 0.5) !important;
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-title">Secure Data System</div>
+        <nav class="topbar-nav">
+            {% if session.get('username') %}
+                <span class="topbar-user">
+                    {{ session['username'] }} • {{ session['role'] }}
+                </span>
+                <a href="{{ url_for('web_logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('web_login') }}">Login</a>
+                <a href="{{ url_for('web_register') }}">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

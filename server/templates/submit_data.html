@@ -1,0 +1,349 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .submit-container {
+        min-height: calc(100vh - 80px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+    }
+
+    .submit-card {
+        background: rgba(30, 41, 59, 0.95);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        border-radius: 20px;
+        padding: 3rem;
+        max-width: 700px;
+        width: 100%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        animation: slideUp 0.6s ease-out;
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .submit-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .submit-icon {
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 1rem;
+        background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    .submit-title {
+        font-size: 2rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin: 0 0 0.5rem 0;
+        letter-spacing: -0.5px;
+    }
+
+    .submit-subtitle {
+        color: #94a3b8;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    .alert {
+        padding: 1rem;
+        border-radius: 10px;
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        animation: slideIn 0.4s ease-out;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .alert-error {
+        background: rgba(239, 68, 68, 0.1);
+        color: #fca5a5;
+        border-left: 4px solid #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .info-box {
+        background: rgba(59, 130, 246, 0.1);
+        border-left: 4px solid #3b82f6;
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    .info-box p {
+        color: #93c5fd;
+        margin: 0;
+        font-size: 0.9rem;
+        line-height: 1.8;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .info-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .info-item::before {
+        content: '•';
+        color: #60a5fa;
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+
+    .info-box strong {
+        color: #60a5fa;
+        font-weight: 700;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        color: #cbd5e1;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .form-label-main {
+        display: block;
+        margin-bottom: 0.25rem;
+    }
+
+    .form-label-hint {
+        display: block;
+        font-size: 0.85rem;
+        color: #94a3b8;
+        font-weight: 400;
+        margin-top: 0.25rem;
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        border: 2px solid rgba(71, 85, 105, 0.5);
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: rgba(15, 23, 42, 0.6);
+        color: #e2e8f0;
+        box-sizing: border-box;
+    }
+
+    .form-group input::placeholder {
+        color: #64748b;
+    }
+
+    .form-group input:focus {
+        outline: none;
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        transform: translateY(-2px);
+        background: rgba(15, 23, 42, 0.8);
+    }
+
+    .form-group input:hover {
+        border-color: rgba(99, 102, 241, 0.4);
+    }
+
+    .submit-button {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 1rem;
+        box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+    }
+
+    .submit-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 25px rgba(99, 102, 241, 0.6);
+        background: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%);
+    }
+
+    .submit-button:active {
+        transform: translateY(0);
+    }
+
+    .security-info {
+        margin-top: 2rem;
+        padding: 1.5rem;
+        background: rgba(34, 197, 94, 0.1);
+        border-left: 4px solid #22c55e;
+        border-radius: 10px;
+        border: 1px solid rgba(34, 197, 94, 0.2);
+    }
+
+    .security-info p {
+        color: #86efac;
+        margin: 0;
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+
+    .security-info strong {
+        color: #4ade80;
+    }
+
+    .role-access {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 0.75rem;
+        margin-top: 0.75rem;
+    }
+
+    .role-badge {
+        padding: 0.5rem;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        text-align: center;
+    }
+
+    .role-admin {
+        background: rgba(99, 102, 241, 0.15);
+        color: #818cf8;
+        border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+
+    .role-user {
+        background: rgba(34, 197, 94, 0.15);
+        color: #86efac;
+        border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .role-guest {
+        background: rgba(239, 68, 68, 0.15);
+        color: #fca5a5;
+        border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    @media (max-width: 640px) {
+        .submit-card {
+            padding: 2rem 1.5rem;
+        }
+
+        .submit-title {
+            font-size: 1.75rem;
+        }
+
+        .role-access {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="submit-container">
+    <div class="submit-card">
+        <div class="submit-header">
+            <div class="submit-icon">🔐</div>
+            <h2 class="submit-title">Submit Data</h2>
+            <p class="submit-subtitle">Encrypted storage with integrity verification</p>
+        </div>
+
+        {% if error %}
+            <div class="alert alert-error">{{ error }}</div>
+        {% endif %}
+
+        <div class="info-box">
+            <p style="margin-bottom: 0.75rem; font-weight: 600;">This form demonstrates:</p>
+            <div class="info-item">Plaintext field (visible to users & admin)</div>
+            <div class="info-item">Sensitive field (encrypted before storage, visible decrypted only to admin)</div>
+            <div class="info-item">Data sent over <strong>HTTPS</strong> to the Flask server</div>
+            <div class="info-item">Stored in MySQL with encryption + HMAC for integrity</div>
+        </div>
+
+        <form method="post">
+            <div class="form-group">
+                <label>
+                    <span class="form-label-main">Plaintext Description</span>
+                    <span class="form-label-hint">This will be visible to users and admins</span>
+                </label>
+                <div class="input-wrapper">
+                    <input type="text" name="plaintext" placeholder="Enter a description or label" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <span class="form-label-main">Sensitive Data</span>
+                    <span class="form-label-hint">This will be encrypted and only visible to admins</span>
+                </label>
+                <div class="input-wrapper">
+                    <input type="password" name="sensitive" placeholder="Enter sensitive information" required>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-button">🔒 record secure data</button>
+        </form>
+
+        <div class="security-info">
+            <p style="margin-bottom: 0.75rem;"><strong>📋 Access Levels:</strong></p>
+            <div class="role-access">
+                <div class="role-badge role-admin">
+                    <strong>Admin:</strong> Full access
+                </div>
+                <div class="role-badge role-user">
+                    <strong>User:</strong> Plaintext only
+                </div>
+                <div class="role-badge role-guest">
+                    <strong>Guest:</strong> No access
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

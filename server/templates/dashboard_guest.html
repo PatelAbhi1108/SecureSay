@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .guest-container {
+        min-height: calc(100vh - 80px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+    }
+
+    .guest-card {
+        background: rgba(30, 41, 59, 0.95);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        border-radius: 20px;
+        padding: 3rem;
+        max-width: 700px;
+        width: 100%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        animation: slideUp 0.6s ease-out;
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .guest-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .guest-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 1rem;
+        background: linear-gradient(135deg, rgba(100, 116, 139, 0.2) 0%, rgba(71, 85, 105, 0.2) 100%);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        border: 2px solid rgba(100, 116, 139, 0.3);
+    }
+
+    .guest-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #94a3b8;
+        margin: 0 0 0.5rem 0;
+        letter-spacing: -0.5px;
+    }
+
+    .guest-subtitle {
+        color: #64748b;
+        font-size: 0.95rem;
+        margin: 0;
+    }
+
+    .info-section {
+        background: rgba(59, 130, 246, 0.1);
+        border-left: 4px solid #3b82f6;
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    .info-section p {
+        color: #93c5fd;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .info-section strong {
+        color: #60a5fa;
+        font-weight: 700;
+    }
+
+    .restrictions-section {
+        margin-bottom: 2rem;
+    }
+
+    .restrictions-title {
+        color: #e2e8f0;
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin: 0 0 1rem 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .restrictions-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .restrictions-list li {
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+        background: rgba(239, 68, 68, 0.1);
+        border-left: 3px solid #ef4444;
+        border-radius: 8px;
+        color: #fca5a5;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .restrictions-list li:hover {
+        background: rgba(239, 68, 68, 0.15);
+        transform: translateX(4px);
+    }
+
+    .restrictions-list li::before {
+        content: '🚫';
+        font-size: 1.25rem;
+        flex-shrink: 0;
+    }
+
+    .contact-box {
+        background: rgba(168, 85, 247, 0.1);
+        border-left: 4px solid #a855f7;
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(168, 85, 247, 0.2);
+    }
+
+    .contact-box p {
+        color: #c084fc;
+        margin: 0;
+        line-height: 1.6;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .logout-section {
+        text-align: center;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(71, 85, 105, 0.3);
+    }
+
+    .btn {
+        padding: 0.875rem 2rem;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 1rem;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .red-btn {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+        box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+    }
+
+    .red-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
+    }
+
+    .red-btn:active {
+        transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+        .guest-card {
+            padding: 2rem 1.5rem;
+        }
+
+        .guest-title {
+            font-size: 1.75rem;
+        }
+
+        .restrictions-list li {
+            font-size: 0.9rem;
+        }
+    }
+</style>
+
+<div class="guest-container">
+    <div class="guest-card">
+        <div class="guest-header">
+            <div class="guest-icon">👤</div>
+            <h2 class="guest-title">Guest Dashboard</h2>
+            <p class="guest-subtitle">Limited Access Account</p>
+        </div>
+
+        <div class="info-section">
+            <p>
+                You are logged in as a <strong>guest</strong>. Guest accounts have restricted access for security reasons.
+            </p>
+        </div>
+
+        <div class="restrictions-section">
+            <h3 class="restrictions-title">
+                <span>🔒</span> Access Restrictions
+            </h3>
+
+            <ul class="restrictions-list">
+                <li>You cannot view any plaintext or encrypted data records</li>
+                <li>You cannot view sensitive fields or integrity status</li>
+                <li>You cannot submit secure records</li>
+                <li>You cannot access user or admin dashboards</li>
+            </ul>
+        </div>
+
+        <div class="contact-box">
+            <p>
+                💬 Please contact an administrator if you need permission to submit or view data.
+            </p>
+        </div>
+
+        <div class="logout-section">
+            <a href="{{ url_for('web_logout') }}">
+                <button class="btn red-btn">Logout</button>
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
